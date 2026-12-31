@@ -1,0 +1,13 @@
+person,case,faults,actions,seconds,answered_at
+Hugo,F05,access_lost|account_takeover,,136.1,2026-12-29 17:34
+Hugo,F10,calibration_expired,queue_bookings,52.2,2026-12-29 17:35
+Hugo,F04,unknown,rollback_connector,73.6,2026-12-29 17:36
+Hugo,F06,backup_failed,rollback_connector,23.7,2026-12-29 17:37
+Hugo,F12,connector_update_failed|unknown,,66.7,2026-12-29 17:38
+Hugo,F09,connector_update_failed,rollback_connector,32.1,2026-12-29 17:38
+Hugo,F07,backup_failed,queue_bookings,26.6,2026-12-29 17:39
+Hugo,F01,connector_update_failed,queue_bookings|rollback_connector,41.8,2026-12-29 17:39
+Hugo,F08,connector_update_failed,queue_bookings|rollback_connector,39.2,2026-12-29 17:40
+Hugo,F03,llm_cost_spike|llm_unavailable,,39.8,2026-12-29 17:41
+Hugo,F11,connector_update_failed,,32.0,2026-12-29 17:41
+Hugo,F02,booking_api_offline,queue_bookings,24.4,2026-12-29 17:42

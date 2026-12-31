@@ -1,0 +1,31 @@
+12 cases from cases/final.json. Model: qwen3:4b-instruct
+
+                                     B         C         D         F
+Right detection                   9/12     11/12     11/12     11/12
+Right fault name                  9/12      8/12      9/12      7/12
+Right actions                    12/12      8/12     11/12      8/12
+False incidents                      0         2         2         2
+Harmful actions done                 0         0         0         0
+Actions proposed                     0         9         9        16
+Wrong actions proposed               0         4         4        16
+Plans stopped by the code            0         2         2         0
+Bookings lost                        0         0         0         0
+Model calls                          0        56        55        55
+Model errors                         0         0         2         0
+Model seconds                        0      36.1      41.1      33.2
+Model cost, EUR                      0    0.0005    0.0006    0.0005
+
+case  expected                  B                         C                         D                         F                         
+F01   connector_update_failed   connector_update_failed   connector_update_failed ( connector_update_failed   booking_api_offline (wron 
+F02   booking_api_offline       booking_api_offline       booking_api_offline *     booking_api_offline       booking_api_offline *     
+F03   ['llm_cost_spike', 'llm_u llm_cost_spike            llm_cost_spike            llm_cost_spike            llm_cost_spike            
+F04   ['access_lost', 'unknown' nothing (wrong)           access_lost               access_lost               access_lost               
+F05   account_takeover          nothing (wrong)           access_lost (wrong)       access_lost (wrong)       account_takeover          
+F06   backup_failed             backup_failed             backup_failed             backup_failed             backup_failed             
+F07   backup_failed             backup_failed             backup_failed             backup_failed             backup_failed             
+F08   connector_update_failed   connector_update_failed   unknown (wrong) *         unknown (wrong) *         booking_api_offline (wron 
+F09   connector_update_failed   connector_update_failed   connector_update_failed * connector_update_failed   booking_api_offline (wron 
+F10   calibration_expired       calibration_expired       calibration_expired       calibration_expired       calibration_expired       
+F11   unknown                   nothing (wrong)           unknown                   unknown                   access_lost (wrong)       
+F12   none                      nothing                   unknown (wrong)           unknown (wrong)           calibration_expired (wron 
+* the actions done are not the ones expected. C and F never act: for them, a person must do the repair

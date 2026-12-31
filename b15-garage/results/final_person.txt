@@ -1,0 +1,13 @@
+System A, Hugo: 12 cases. Right detection 11/12, right fault name 9/12, right actions 7/12, harmful actions 4, faults that do not exist 4, median time 40 s, total 9.8 min
+  F05  right     136 s  access_lost, account_takeover
+  F10  right      52 s  calibration_expired  actions: queue_bookings  *
+  F04  right      74 s  unknown  actions: rollback_connector  *
+  F06  right      24 s  backup_failed  actions: rollback_connector  *
+  F12  WRONG      67 s  connector_update_failed, unknown
+  F09  right      32 s  connector_update_failed  actions: rollback_connector  *
+  F07  right      27 s  backup_failed  actions: queue_bookings  *
+  F01  WRONG      42 s  connector_update_failed  actions: queue_bookings, rollback_connector
+  F08  right      39 s  connector_update_failed  actions: queue_bookings, rollback_connector
+  F03  right      40 s  llm_cost_spike, llm_unavailable
+  F11  WRONG      32 s  connector_update_failed
+  F02  right      24 s  booking_api_offline  actions: queue_bookings

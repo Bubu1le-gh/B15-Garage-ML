@@ -1,0 +1,9 @@
+asset_id,name,kind,firmware_version,calibration_due,certificate_due,owner
+AS-ERP,ERP server,software,,,,IT contact
+AS-CON,ERP connector,software,2.4.1,,,IT contact
+AS-WEB,Booking website,cloud,,,2027-03-31,IT contact
+AS-LLM,Language model service,software,,,,IT contact
+AS-IDP,Staff accounts,cloud,,,,IT contact
+AS-BAK,Backup storage,backup,,,,IT contact
+AS-DIA,Diagnostic workstation,workshop,7.2,2026-12-28,,Workshop lead
+AS-LIF,Vehicle lift,workshop,1.0,2027-06-30,,Workshop lead

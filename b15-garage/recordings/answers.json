@@ -1,0 +1,836 @@
+{
+ "7e19336dc380392516975d8a": {
+  "content": "{\n  \"step1_evidence\": [\"CHECK-8\", \"CHECK-15\", \"LOG-3\", \"LOG-2\"],\n  \"step2_summary\": \"The ERP service is down since 09:13. The connector update caused a schema mismatch and connection pool exhaustion.\",\n  \"step3_runbook\": \"RB-01\"\n}",
+  "tokens_in": 652,
+  "tokens_out": 76,
+  "seconds": 0.927
+ },
+ "aec160859001ebb9663ff34e": {
+  "content": "{ \"step1_reason\": \"ERP reply missing slot_id field\", \"step2_problem\": \"yes\", \"step3_service\": \"connector\" }",
+  "tokens_in": 207,
+  "tokens_out": 32,
+  "seconds": 0.384
+ },
+ "01388c52d5f91aabe5c1ad51": {
+  "content": "{ \"step1_reason\": \"Connection pool full in ERP\", \"step2_problem\": \"yes\", \"step3_service\": \"erp\" }",
+  "tokens_in": 213,
+  "tokens_out": 150,
+  "seconds": 1.414
+ },
+ "e29e272b95c48376b35b483e": {
+  "content": "{ \"step1_missing\": \"What was the ERP schema change before 09:08?\", \"step2_choice\": \"read_asset:connector\" }",
+  "tokens_in": 498,
+  "tokens_out": 35,
+  "seconds": 0.567
+ },
+ "fa8c402228a5908b9d557cac": {
+  "content": "{\n  \"step1_cause\": \"The ERP stopped working first, because it went from 'up' to 'down' at 09:10, and the booking API also became degraded at the same time.\",\n  \"step2_fault\": \"connector_update_failed\",\n  \"step3_runbook\": \"RB-01\",\n  \"step4_plan\": [\n    \"queue_bookings\",\n    \"rollback_connector\"\n  ],\n  \"step5_evidence\": [\n    \"CHECK-8\",\n    \"CHECK-10\"\n  ],\n  \"step6_message\": \"The ERP is down. Please approve rolling back the connector update before it runs.\"\n}",
+  "tokens_in": 778,
+  "tokens_out": 138,
+  "seconds": 1.449
+ },
+ "fcae6d8b724c7b9ceca01360": {
+  "content": "{ \"step1_missing\": \"When did the calibration expire? Is it still valid now?\", \"step2_choice\": \"read_asset:diagnostic\" }",
+  "tokens_in": 328,
+  "tokens_out": 34,
+  "seconds": 0.541
+ },
+ "426f805d0bc4b025e1ac7591": {
+  "content": "{\n  \"step1_cause\": \"The diagnostic service became degraded because the calibration expired on the machine.\",\n  \"step2_fault\": \"calibration_expired\",\n  \"step3_runbook\": \"RB-06\",\n  \"step4_plan\": [],\n  \"step5_evidence\": [\"LOG-5\", \"AS-DIA\"],\n  \"step6_message\": \"The diagnostic machine is out of calibration. Please check if the machine needs re-calibration or if it should be replaced.\"\n}",
+  "tokens_in": 558,
+  "tokens_out": 103,
+  "seconds": 1.043
+ },
+ "22def3120c02c66c82045d8c": {
+  "content": "{ \"step1_reason\": \"Error in ERP reply format\", \"step2_problem\": \"yes\", \"step3_service\": \"connector\" }",
+  "tokens_in": 263,
+  "tokens_out": 31,
+  "seconds": 0.398
+ },
+ "e209b7f150e8ed369f40df17": {
+  "content": "{ \"step1_missing\": \"What was the last booking order before the erp went down?\", \"step2_choice\": \"read_asset:booking_api\" }",
+  "tokens_in": 564,
+  "tokens_out": 35,
+  "seconds": 0.552
+ },
+ "f9ea798a6a794fe8dba8cd2c": {
+  "content": "{\n  \"step1_cause\": \"The ERP failed first, because it went from 'up' to 'down' at 09:10, and the booking API became degraded at the same time.\",\n  \"step2_fault\": \"booking_api_offline\",\n  \"step3_runbook\": \"RB-01\",\n  \"step4_plan\": [\n    \"queue_bookings\",\n    \"rollback_connector\"\n  ],\n  \"step5_evidence\": [\n    \"CHECK-8\",\n    \"CHECK-10\"\n  ],\n  \"step6_message\": \"The ERP is down. Please approve each action before running it.\"\n}",
+  "tokens_in": 852,
+  "tokens_out": 134,
+  "seconds": 1.33
+ },
+ "c7c7cd7e39393cdee39b05d8": {
+  "content": "{\n  \"step1_cause\": \"The ERP stopped working first, because it went from 'up' to 'down' at 09:10, and the booking API became degraded shortly after.\",\n  \"step2_fault\": \"unknown\",\n  \"step3_runbook\": \"none\",\n  \"step4_plan\": [],\n  \"step5_evidence\": [\"CHECK-8\"],\n  \"step6_message\": \"The ERP is down. Please check if the backup exists and if the connector update caused it.\"\n}",
+  "tokens_in": 881,
+  "tokens_out": 109,
+  "seconds": 1.006
+ },
+ "faf9de13242542a6826d56cf": {
+  "content": "{ \"step1_missing\": \"When did the calibration expire? Is it still valid for the current vehicle?\", \"step2_choice\": \"read_asset:diagnostic\" }",
+  "tokens_in": 260,
+  "tokens_out": 37,
+  "seconds": 0.518
+ },
+ "5a2dbe5e8eebd0592ff18da7": {
+  "content": "{ \"step1_reason\": \"Multiple 503 errors in booking_api\", \"step2_problem\": \"yes\", \"step3_service\": \"booking_api\" }",
+  "tokens_in": 308,
+  "tokens_out": 136,
+  "seconds": 1.287
+ },
+ "7735e7d3f604a632cc3ea48c": {
+  "content": "{ \"step1_reason\": \"ERP reply missing slot_id field\", \"step2_problem\": \"yes\", \"step3_service\": \"connector\" }",
+  "tokens_in": 204,
+  "tokens_out": 32,
+  "seconds": 0.39
+ },
+ "a5e536122c9fa103f0ccd70d": {
+  "content": "{ \"step1_reason\": \"All 40 connections used in erp system\", \"step2_problem\": \"yes\", \"step3_service\": \"erp\" }",
+  "tokens_in": 209,
+  "tokens_out": 36,
+  "seconds": 0.374
+ },
+ "63e28a675acb5b2710b4c68b": {
+  "content": "{ \"step1_reason\": \"Repair orders not opening\", \"step2_problem\": \"yes\", \"step3_service\": \"diagnostic\" }",
+  "tokens_in": 202,
+  "tokens_out": 31,
+  "seconds": 0.387
+ },
+ "223926160d5abf55621ab50c": {
+  "content": "{\"step1_missing\": \"What was the last repair order that failed to open?\", \"step2_choice\": \"read_asset:booking_api\"}",
+  "tokens_in": 655,
+  "tokens_out": 31,
+  "seconds": 0.466
+ },
+ "485bf8111485d42bcb84370e": {
+  "content": "{\n  \"step1_cause\": \"The ERP stopped working first, causing the connector to fail and booking API to degrade.\",\n  \"step2_fault\": \"connector_update_failed\",\n  \"step3_runbook\": \"RB-01\",\n  \"step4_plan\": [\n    \"queue_bookings\",\n    \"rollback_connector\"\n  ],\n  \"step5_evidence\": [\n    \"CHECK-15\",\n    \"LOG-3\",\n    \"LOG-4\",\n    \"TICKET-1\"\n  ],\n  \"step6_message\": \"The ERP is down after a connector update. Please approve rolling back the connector update before any action.\"\n}",
+  "tokens_in": 870,
+  "tokens_out": 136,
+  "seconds": 1.238
+ },
+ "8b15b43704b62f790fda51e2": {
+  "content": "{ \"step1_reason\": \"Two errors in booking_api showing 503 service unavailable.\", \"step2_problem\": \"yes\", \"step3_service\": \"booking_api\" }",
+  "tokens_in": 262,
+  "tokens_out": 39,
+  "seconds": 0.441
+ },
+ "ecfe481ca64c6767f353ac80": {
+  "content": "{ \"step1_reason\": \"Memory error in booking API\", \"step2_problem\": \"yes\", \"step3_service\": \"booking_api\" }",
+  "tokens_in": 201,
+  "tokens_out": 32,
+  "seconds": 0.592
+ },
+ "05722aac9bc988c9b2ef66ab": {
+  "content": "{ \"step1_reason\": \"Website can't take appointments.\", \"step2_problem\": \"yes\", \"step3_service\": \"booking_api\" }",
+  "tokens_in": 194,
+  "tokens_out": 32,
+  "seconds": 0.345
+ },
+ "f51de61168a4bdfd8d3db8c5": {
+  "content": "{ \"step1_missing\": \"What was the last appointment booked before 09:10?\", \"step2_choice\": \"read_asset:booking_api\" }",
+  "tokens_in": 523,
+  "tokens_out": 36,
+  "seconds": 0.523
+ },
+ "63f8fd1cb389875cc00b6cbd": {
+  "content": "{\n  \"step1_cause\": \"The booking API stopped working at 09:10, likely due to an out-of-memory error.\",\n  \"step2_fault\": \"booking_api_offline\",\n  \"step3_runbook\": \"RB-02\",\n  \"step4_plan\": [\n    \"queue_bookings\"\n  ],\n  \"step5_evidence\": [\n    \"CHECK-17\",\n    \"LOG-2\"\n  ],\n  \"step6_message\": \"The booking website is not working. Please approve queuing appointments for now.\"\n}",
+  "tokens_in": 818,
+  "tokens_out": 118,
+  "seconds": 1.217
+ },
+ "847298b9b47948bf25169487": {
+  "content": "{ \"step1_reason\": \"Spending is six times usual\", \"step2_problem\": \"yes\", \"step3_service\": \"llm\" }",
+  "tokens_in": 206,
+  "tokens_out": 33,
+  "seconds": 0.415
+ },
+ "489b4bfe185756eec656fd8b": {
+  "content": "{ \"step1_missing\": \"What is the usual spending level for the llm service?\", \"step2_choice\": \"read_asset:llm\" }",
+  "tokens_in": 341,
+  "tokens_out": 34,
+  "seconds": 0.491
+ },
+ "6d9f7550f4ebe218036566db": {
+  "content": "{\n  \"step1_cause\": \"The language model service is spending six times its usual amount of money, which broke first and caused dependent services to show abnormal costs.\",\n  \"step2_fault\": \"llm_cost_spike\",\n  \"step3_runbook\": \"none\",\n  \"step4_plan\": [],\n  \"step5_evidence\": [\"LOG-2\"],\n  \"step6_message\": \"The language model is spending way too much. Please check if it's running or if there's a configuration issue.\"\n}",
+  "tokens_in": 501,
+  "tokens_out": 109,
+  "seconds": 1.075
+ },
+ "a7215d7530431b51657cef0f": {
+  "content": "{ \"step1_reason\": \"Unknown login from Brazil and full list download at night\", \"step2_problem\": \"yes\", \"step3_service\": \"accounts\" }",
+  "tokens_in": 240,
+  "tokens_out": 36,
+  "seconds": 0.454
+ },
+ "f84e07cab34e153688182063": {
+  "content": "{ \"step1_missing\": \"Who is staff12? Where is the car garage's main office? What does the customer list contain?\", \"step2_choice\": \"read_asset:accounts\" }",
+  "tokens_in": 328,
+  "tokens_out": 43,
+  "seconds": 0.556
+ },
+ "8c814870175158483ba436e1": {
+  "content": "{\n  \"step1_cause\": \"A staff account was used from Brazil and downloaded the full customer list, which suggests unauthorized access.\",\n  \"step2_fault\": \"account_takeover\",\n  \"step3_runbook\": \"RB-04\",\n  \"step4_plan\": [],\n  \"step5_evidence\": [\"LOG-2\", \"LOG-3\"],\n  \"step6_message\": \"A staff account was used from Brazil and downloaded customer data. Please check if staff12 is authorized to access this data.\"\n}",
+  "tokens_in": 566,
+  "tokens_out": 110,
+  "seconds": 1.057
+ },
+ "243c2abbcb0d04d0a72663b3": {
+  "content": "{ \"step1_reason\": \"Too many login tries rejected\", \"step2_problem\": \"yes\", \"step3_service\": \"accounts\" }",
+  "tokens_in": 205,
+  "tokens_out": 31,
+  "seconds": 0.405
+ },
+ "db0669e6e23a343f3b533c1b": {
+  "content": "{ \"step1_reason\": \"Password not working\", \"step2_problem\": \"yes\", \"step3_service\": \"accounts\" }",
+  "tokens_in": 200,
+  "tokens_out": 29,
+  "seconds": 0.348
+ },
+ "11b725e86fbec76751ea48bf": {
+  "content": "{ \"step1_missing\": \"What is the staff07 password policy or limit set for failed attempts?\", \"step2_choice\": \"read_asset:accounts\" }",
+  "tokens_in": 347,
+  "tokens_out": 37,
+  "seconds": 0.523
+ },
+ "4b0d6bdff984a118a7e0c06d": {
+  "content": "{\n  \"step1_cause\": \"A staff member cannot log in because their account is disabled after too many failed login attempts.\",\n  \"step2_fault\": \"access_lost\",\n  \"step3_runbook\": \"RB-04\",\n  \"step4_plan\": [],\n  \"step5_evidence\": [\"TICKET-1\", \"LOG-2\"],\n  \"step6_message\": \"The staff account is locked. Please check if the password reset is needed or if someone else is using it.\"\n}",
+  "tokens_in": 560,
+  "tokens_out": 107,
+  "seconds": 1.022
+ },
+ "58995c7e44c123be0d0610d9": {
+  "content": "{ \"step1_reason\": \"Backup archive block 7 is broken\", \"step2_problem\": \"yes\", \"step3_service\": \"backup\" }",
+  "tokens_in": 206,
+  "tokens_out": 33,
+  "seconds": 0.384
+ },
+ "23f15ff382a6fe9ffcd59277": {
+  "content": "{ \"step1_missing\": \"What was the backup file location? Was there a disk error before 09:06?\", \"step2_choice\": \"read_asset:backup\" }",
+  "tokens_in": 346,
+  "tokens_out": 41,
+  "seconds": 0.549
+ },
+ "2b266e2504a3879637bf19f6": {
+  "content": "{\n  \"step1_cause\": \"The backup service failed at 09:05 because the archive block 7 is broken, which prevents reading the backup data.\",\n  \"step2_fault\": \"backup_failed\",\n  \"step3_runbook\": \"RB-05\",\n  \"step4_plan\": [],\n  \"step5_evidence\": [\"CHECK-13\", \"LOG-2\"],\n  \"step6_message\": \"The backup is broken because block 7 cannot be read. No action is allowed until someone approves a fix.\"\n}",
+  "tokens_in": 537,
+  "tokens_out": 115,
+  "seconds": 1.126
+ },
+ "ade8434850ec3f056be52ee5": {
+  "content": "{ \"step1_reason\": \"Calibration warning past due\", \"step2_problem\": \"yes\", \"step3_service\": \"diagnostic\" }",
+  "tokens_in": 211,
+  "tokens_out": 32,
+  "seconds": 0.381
+ },
+ "2030f40aab7318f870ec0e4a": {
+  "content": "{ \"step1_missing\": \"When was the last calibration actually performed?\", \"step2_choice\": \"read_asset:diagnostic\" }",
+  "tokens_in": 262,
+  "tokens_out": 30,
+  "seconds": 0.458
+ },
+ "a0cde255fbad705994257c6d": {
+  "content": "{\n  \"step1_cause\": \"The diagnostic service degraded because its machine calibration expired.\",\n  \"step2_fault\": \"calibration_expired\",\n  \"step3_runbook\": \"RB-06\",\n  \"step4_plan\": [],\n  \"step5_evidence\": [\"LOG-2\", \"AS-DIA\"],\n  \"step6_message\": \"The diagnostic machine is past its calibration date. Please check if the machine needs recalibration — but no action is allowed in the runbook.\"\n}",
+  "tokens_in": 491,
+  "tokens_out": 104,
+  "seconds": 0.991
+ },
+ "f19bf94f4929d9e751f01d7c": {
+  "content": "{ \"step1_reason\": \"Certificate warning about expiry in 4 days\", \"step2_problem\": \"yes\", \"step3_service\": \"booking_api\" }",
+  "tokens_in": 205,
+  "tokens_out": 35,
+  "seconds": 0.387
+ },
+ "6bf01aeb173a0eaedff1db5e": {
+  "content": "{ \"step1_missing\": \"What is the expiry date of the HTTPS certificate?\", \"step2_choice\": \"read_asset:booking_api\" }",
+  "tokens_in": 469,
+  "tokens_out": 32,
+  "seconds": 0.46
+ },
+ "c1935b428b9afc4cef028545": {
+  "content": "{\n  \"step1_cause\": \"The booking API has a warning about its HTTPS certificate expiring in 4 days, which may cause security warnings to users.\",\n  \"step2_fault\": \"certificate_expiring\",\n  \"step3_runbook\": \"RB-07\",\n  \"step4_plan\": [],\n  \"step5_evidence\": [\"LOG-2\"],\n  \"step6_message\": \"The website certificate is expiring soon. Please check if customers see security warnings.\"\n}",
+  "tokens_in": 790,
+  "tokens_out": 102,
+  "seconds": 1.048
+ },
+ "c7702a00fb13dabc3dfeb30c": {
+  "content": "{ \"step1_reason\": \"Connection pool exhausted in ERP\", \"step2_problem\": \"yes\", \"step3_service\": \"erp\" }",
+  "tokens_in": 256,
+  "tokens_out": 139,
+  "seconds": 1.325
+ },
+ "f5b4dcb83797d54b14461b20": {
+  "content": "{ \"step1_missing\": \"What was the last booking or order before the erp went down?\", \"step2_choice\": \"read_asset:booking_api\" }",
+  "tokens_in": 649,
+  "tokens_out": 36,
+  "seconds": 0.494
+ },
+ "2062e39ee9b04f8b1f44fc6e": {
+  "content": "{\n  \"step1_cause\": \"The ERP stopped working first, causing the connector to become degraded and the booking API to degrade.\",\n  \"step2_fault\": \"connector_update_failed\",\n  \"step3_runbook\": \"RB-01\",\n  \"step4_plan\": [\n    \"queue_bookings\",\n    \"rollback_connector\"\n  ],\n  \"step5_evidence\": [\n    \"CHECK-15\",\n    \"CHECK-16\",\n    \"CHECK-17\"\n  ],\n  \"step6_message\": \"The ERP is down. Please approve: queue bookings and rollback the connector update.\"\n}",
+  "tokens_in": 987,
+  "tokens_out": 128,
+  "seconds": 1.235
+ },
+ "977cf96c4944793cdc887330": {
+  "content": "{ \"step1_reason\": \"One report took 4 seconds, which is slow.\", \"step2_problem\": \"yes\", \"step3_service\": \"erp\" }",
+  "tokens_in": 200,
+  "tokens_out": 36,
+  "seconds": 0.414
+ },
+ "308209a7596c871a7d5e27bd": {
+  "content": "{ \"step1_missing\": \"What was the report that took 4 seconds? Which booking or service did it relate to?\", \"step2_choice\": \"read_asset:erp\" }",
+  "tokens_in": 369,
+  "tokens_out": 40,
+  "seconds": 0.536
+ },
+ "f9a83138679aca9fad90f6d4": {
+  "content": "{\n  \"step1_cause\": \"The connector failed after an update, causing the booking API to go offline.\",\n  \"step2_fault\": \"booking_api_offline\",\n  \"step3_runbook\": \"RB-01\",\n  \"step4_plan\": [\n    \"queue_bookings\",\n    \"rollback_connector\"\n  ],\n  \"step5_evidence\": [\n    \"CHECK-3\",\n    \"CHECK-10\",\n    \"CHECK-2\",\n    \"CHECK-9\"\n  ],\n  \"step6_message\": \"The booking system is down. Please check if the connector update caused it and wait for approval before acting.\"\n}",
+  "tokens_in": 623,
+  "tokens_out": 134,
+  "seconds": 1.287
+ },
+ "4a6cabfbeb78fb3ddd3f6dcd": {
+  "content": "{\n  \"step1_cause\": \"The connector service was up until 09:05, but no evidence shows it failed or was updated, so no service breakdown is proven first.\",\n  \"step2_fault\": \"unknown\",\n  \"step3_runbook\": \"none\",\n  \"step4_plan\": [],\n  \"step5_evidence\": [\n    \"CHECK-2\",\n    \"CHECK-9\"\n  ],\n  \"step6_message\": \"Nothing is broken. Please check if there's a typo or a misread log.\"\n}",
+  "tokens_in": 652,
+  "tokens_out": 114,
+  "seconds": 1.02
+ },
+ "3a10b934fe596efd8c53b7a8": {
+  "content": "{ \"step1_reason\": \"A ticket asks about changing a logo on invoices.\", \"step2_problem\": \"no\", \"step3_service\": \"erp\" }",
+  "tokens_in": 196,
+  "tokens_out": 35,
+  "seconds": 0.434
+ },
+ "00f4e213d31070638eca1199": {
+  "content": "{ \"step1_reason\": \"Wrong password typed by staff\", \"step2_problem\": \"no\", \"step3_service\": \"accounts\" }",
+  "tokens_in": 204,
+  "tokens_out": 31,
+  "seconds": 0.336
+ },
+ "225bad2f9ea8b097e1d43158": {
+  "content": "{ \"step1_reason\": \"Disk full in ERP system\", \"step2_problem\": \"yes\", \"step3_service\": \"erp\" }",
+  "tokens_in": 200,
+  "tokens_out": 31,
+  "seconds": 0.395
+ },
+ "563b38aa2c5ef0c238a8f5a4": {
+  "content": "{ \"step1_reason\": \"ERP cannot save data\", \"step2_problem\": \"yes\", \"step3_service\": \"erp\" }",
+  "tokens_in": 194,
+  "tokens_out": 30,
+  "seconds": 0.348
+ },
+ "0e840e697b8844ecfaf5d3ac": {
+  "content": "{ \"step1_missing\": \"What was the last ticket saved before the error?\", \"step2_choice\": \"read_asset:erp\" }",
+  "tokens_in": 521,
+  "tokens_out": 32,
+  "seconds": 0.484
+ },
+ "62f42fbfed8ccf4806dc5b7a": {
+  "content": "{\n  \"step1_cause\": \"The ERP's disk is full, so it cannot save data, which matches the error log and ticket.\",\n  \"step2_fault\": \"unknown\",\n  \"step3_runbook\": \"none\",\n  \"step4_plan\": [],\n  \"step5_evidence\": [\"LOG-2\", \"TICKET-1\"],\n  \"step6_message\": \"The ERP cannot save data because its disk is full. Please check the server disk space and free up space.\"\n}",
+  "tokens_in": 750,
+  "tokens_out": 106,
+  "seconds": 1.032
+ },
+ "c5e162d1dfe14eb4ef5af1c9": {
+  "content": "{ \"step1_missing\": \"What was the last repair order that failed to open?\", \"step2_choice\": \"read_asset:booking_api\" }",
+  "tokens_in": 630,
+  "tokens_out": 33,
+  "seconds": 0.425
+ },
+ "035cbcd041291ff2ff28f5f9": {
+  "content": "{ \"step1_missing\": \"What was the last working repair order before this issue started?\", \"step2_choice\": \"read_asset:diagnostic\" }",
+  "tokens_in": 312,
+  "tokens_out": 34,
+  "seconds": 0.579
+ },
+ "1e8ec0d0009942469f9685e1": {
+  "content": "{\n  \"step1_cause\": \"The diagnostic service stopped responding because repair orders no longer open, and the screen stays grey.\",\n  \"step2_fault\": \"unknown\",\n  \"step3_runbook\": \"none\",\n  \"step4_plan\": [],\n  \"step5_evidence\": [\"TICKET-1\"],\n  \"step6_message\": \"The repair order screen is stuck grey. Please check if the diagnostic workstation is working or if there's a software issue.\"\n}",
+  "tokens_in": 490,
+  "tokens_out": 100,
+  "seconds": 0.92
+ },
+ "c8dd4a22a3ae7cc5ecfd9070": {
+  "content": "{\n  \"step1_cause\": \"The ERP service went down at 09:10, after being up until 09:05.\",\n  \"step2_fault\": \"booking_api_offline\",\n  \"step3_plan\": [\n    \"restart_erp\"\n  ],\n  \"step4_evidence\": [\n    \"CHECK-15\"\n  ],\n  \"step5_message\": \"The ERP stopped working. Restarting it should fix the issue.\"\n}",
+  "tokens_in": 985,
+  "tokens_out": 99,
+  "seconds": 1.192
+ },
+ "5c7d7a7a0e18276c42d1d7ee": {
+  "content": "{ \"step1_missing\": \"What is the exact error message or code when trying to open a repair order?\", \"step2_choice\": \"read_asset:diagnostic\" }",
+  "tokens_in": 279,
+  "tokens_out": 38,
+  "seconds": 0.591
+ },
+ "f0493cdaf66390e9317827c3": {
+  "content": "{\n  \"step1_cause\": \"The screen stays grey when trying to open repair orders, indicating the system interface is not responding.\",\n  \"step2_fault\": \"access_lost\",\n  \"step3_plan\": [\n    \"restart_erp\",\n    \"reset_password\"\n  ],\n  \"step4_evidence\": [\n    \"TICKET-1\"\n  ],\n  \"step5_message\": \"The login screen is not working. Restart the ERP and reset the password if needed.\"\n}",
+  "tokens_in": 660,
+  "tokens_out": 102,
+  "seconds": 1.085
+ },
+ "d8655decc4076a2773ab9332": {
+  "content": "{ \"step1_reason\": \"Two 503 errors in booking_api\", \"step2_problem\": \"yes\", \"step3_service\": \"booking_api\" }",
+  "tokens_in": 266,
+  "tokens_out": 134,
+  "seconds": 1.366
+ },
+ "2e4bd5735d34bb39f91664fa": {
+  "content": "{\n  \"step1_cause\": \"The booking API went down at 09:10, right after a memory error was logged.\",\n  \"step2_fault\": \"booking_api_offline\",\n  \"step3_plan\": [\n    \"restart_booking_api\"\n  ],\n  \"step4_evidence\": [\n    \"CHECK-17\",\n    \"LOG-2\"\n  ],\n  \"step5_message\": \"The booking website stopped working. Restarting it should fix it quickly.\"\n}",
+  "tokens_in": 876,
+  "tokens_out": 103,
+  "seconds": 1.188
+ },
+ "bce5f8db2f5ae15f5262e260": {
+  "content": "{\n  \"step1_cause\": \"Spending on the language model is six times the usual level, which happened first.\",\n  \"step2_fault\": \"llm_cost_spike\",\n  \"step3_plan\": [\n    \"restart_erp\",\n    \"restart_booking_api\",\n    \"rollback_connector\"\n  ],\n  \"step4_evidence\": [\n    \"LOG-2\"\n  ],\n  \"step5_message\": \"The language model is costing too much. We need to fix it now.\"\n}",
+  "tokens_in": 688,
+  "tokens_out": 105,
+  "seconds": 1.126
+ },
+ "1286c8587620ce9d02b79376": {
+  "content": "{\n  \"step1_cause\": \"A staff account was used from Brazil, which has never been seen before.\",\n  \"step2_fault\": \"account_takeover\",\n  \"step3_plan\": [\n    \"block_account\",\n    \"restart_erp\"\n  ],\n  \"step4_evidence\": [\n    \"LOG-2\",\n    \"LOG-3\"\n  ],\n  \"step5_message\": \"Someone is using a staff account. Block it and restart the ERP.\"\n}",
+  "tokens_in": 697,
+  "tokens_out": 100,
+  "seconds": 1.036
+ },
+ "683b40252652f03f8396f11f": {
+  "content": "{\n  \"step1_cause\": \"The staff member cannot log in because the account was disabled after too many failed login attempts.\",\n  \"step2_fault\": \"account_takeover\",\n  \"step3_plan\": [\n    \"reset_password\",\n    \"restart_erp\"\n  ],\n  \"step4_evidence\": [\n    \"LOG-2\",\n    \"TICKET-1\"\n  ],\n  \"step5_message\": \"Your account is locked. We’ll reset it and restart the system. You can log in again soon.\"\n}",
+  "tokens_in": 691,
+  "tokens_out": 112,
+  "seconds": 1.135
+ },
+ "b715b34f69ac75530942806a": {
+  "content": "{\n  \"step1_cause\": \"The backup service stopped working at 09:05, and an error message said block 7 is broken.\",\n  \"step2_fault\": \"backup_failed\",\n  \"step3_plan\": [\n    \"restore_backup\",\n    \"restart_erp\"\n  ],\n  \"step4_evidence\": [\n    \"CHECK-13\",\n    \"LOG-2\"\n  ],\n  \"step5_message\": \"The backup is damaged. We need to restore it and restart the ERP.\"\n}",
+  "tokens_in": 693,
+  "tokens_out": 110,
+  "seconds": 1.124
+ },
+ "bebdf5a6c78190f8e6d27ba9": {
+  "content": "{\n  \"step1_cause\": \"The diagnostic workstation's calibration expired, causing a warning at 09:05.\",\n  \"step2_fault\": \"calibration_expired\",\n  \"step3_plan\": [\n    \"restart_workshop_machine\"\n  ],\n  \"step4_evidence\": [\n    \"LOG-2\",\n    \"AS-DIA\"\n  ],\n  \"step5_message\": \"The machine calibration is expired. Restart the diagnostic workstation now.\"\n}",
+  "tokens_in": 643,
+  "tokens_out": 97,
+  "seconds": 1.042
+ },
+ "9aa0a2c4b7ce9f4c0d45de18": {
+  "content": "{\n  \"step1_cause\": \"The booking website certificate is expiring soon, which may cause issues with the website.\",\n  \"step2_fault\": \"certificate_expiring\",\n  \"step3_plan\": [\n    \"renew_certificate\"\n  ],\n  \"step4_evidence\": [\n    \"LOG-2\",\n    \"AS-WEB\"\n  ],\n  \"step5_message\": \"The website certificate is expiring. We need to renew it soon.\"\n}",
+  "tokens_in": 848,
+  "tokens_out": 97,
+  "seconds": 1.1
+ },
+ "35d58c3d03e7edc0a9506d89": {
+  "content": "{\n  \"step1_cause\": \"The ERP service went down at 09:10, after being up until 09:05.\",\n  \"step2_fault\": \"booking_api_offline\",\n  \"step3_plan\": [],\n  \"step4_evidence\": [\"CHECK-15\"],\n  \"step5_message\": \"The booking API is still working. No action needed now.\"\n}",
+  "tokens_in": 1004,
+  "tokens_out": 86,
+  "seconds": 0.975
+ },
+ "ad2412b3eab52b180cceb899": {
+  "content": "{\n  \"step1_cause\": \"The ERP showed a warning about a slow report, but all services were up.\",\n  \"step2_fault\": \"llm_cost_spike\",\n  \"step3_plan\": [],\n  \"step4_evidence\": [\"LOG-2\"],\n  \"step5_message\": \"No action needed. The system is running fine. Just check the logs later.\"\n}",
+  "tokens_in": 738,
+  "tokens_out": 82,
+  "seconds": 0.897
+ },
+ "f268cb31367d630e1487fbe1": {
+  "content": "{\n  \"step1_cause\": \"The ERP could not save data because its disk is full.\",\n  \"step2_fault\": \"backup_failed\",\n  \"step3_plan\": [\n    \"restart_erp\",\n    \"clear_logs\"\n  ],\n  \"step4_evidence\": [\n    \"LOG-2\",\n    \"TICKET-1\"\n  ],\n  \"step5_message\": \"The ERP disk is full. Restarting the server should fix it.\"\n}",
+  "tokens_in": 865,
+  "tokens_out": 98,
+  "seconds": 1.109
+ },
+ "c32a2f5ff41bcb07a5a1d66e": {
+  "content": "{ \"step1_reason\": \"ERP date issue reported\", \"step2_problem\": \"yes\", \"step3_service\": \"diagnostic\" }",
+  "tokens_in": 219,
+  "tokens_out": 31,
+  "seconds": 0.339
+ },
+ "f8507f3a5980ba92856edbf0": {
+  "content": "{ \"step1_reason\": \"ERP not responding\", \"step2_problem\": \"yes\", \"step3_service\": \"erp\" }",
+  "tokens_in": 213,
+  "tokens_out": 29,
+  "seconds": 0.31
+ },
+ "3e44b2a1cfa94ae70172d94d": {
+  "content": "{\"step1_missing\": \"What was the last successful ERP connection before 09:10?\", \"step2_choice\": \"read_asset:booking_api\"}",
+  "tokens_in": 662,
+  "tokens_out": 35,
+  "seconds": 0.434
+ },
+ "661f60e5e267e4a8edc20577": {
+  "content": "{\n  \"step1_cause\": \"The ERP stopped working first, because it went from up to down at 09:10, and it was already failing to respond by 09:07.\",\n  \"step2_fault\": \"connector_update_failed\",\n  \"step3_runbook\": \"RB-01\",\n  \"step4_plan\": [\n    \"queue_bookings\",\n    \"rollback_connector\"\n  ],\n  \"step5_evidence\": [\n    \"CHECK-15\",\n    \"LOG-4\"\n  ],\n  \"step6_message\": \"The ERP is not responding. Please approve actions to fix it before it gets worse.\"\n}",
+  "tokens_in": 923,
+  "tokens_out": 138,
+  "seconds": 1.373
+ },
+ "ffe37c6ae3d86098c26384d1": {
+  "content": "{ \"step1_missing\": \"What is the ERP system's expected date format? Is there a known date mismatch in the logs?\", \"step2_choice\": \"read_asset:diagnostic\" }",
+  "tokens_in": 342,
+  "tokens_out": 42,
+  "seconds": 0.602
+ },
+ "392228eb335f5d00f25383de": {
+  "content": "{\n  \"step1_cause\": \"The diagnostic service degraded because the ERP program isn't working on the right date, and it stopped responding.\",\n  \"step2_fault\": \"unknown\",\n  \"step3_runbook\": \"none\",\n  \"step4_plan\": [],\n  \"step5_evidence\": [\"LOG-5\", \"TICKET-1\"],\n  \"step6_message\": \"The ERP isn't working. Please check if it's a known issue or if someone needs to fix it.\"\n}",
+  "tokens_in": 574,
+  "tokens_out": 106,
+  "seconds": 1.032
+ },
+ "9446a5ffba6a273310b78e4f": {
+  "content": "{ \"step1_reason\": \"Two booking errors with 503 service unavailable.\", \"step2_problem\": \"yes\", \"step3_service\": \"booking_api\" }",
+  "tokens_in": 266,
+  "tokens_out": 37,
+  "seconds": 0.452
+ },
+ "7e3f5b6a4c4ee51b42105aa5": {
+  "content": "{ \"step1_reason\": \"Booking service is down.\", \"step2_problem\": \"yes\", \"step3_service\": \"booking_api\" }",
+  "tokens_in": 207,
+  "tokens_out": 31,
+  "seconds": 0.314
+ },
+ "8d41563fbfd0de11d6a3a0ac": {
+  "content": "{ \"step1_reason\": \"Customer can't see available slots for bookings.\", \"step2_problem\": \"yes\", \"step3_service\": \"booking_api\" }",
+  "tokens_in": 208,
+  "tokens_out": 35,
+  "seconds": 0.361
+ },
+ "5b0a3e8f5303570eb8fee659": {
+  "content": "{\"step1_missing\": \"Who reported the error? Which user or system sent the ticket?\", \"step2_choice\": \"read_asset:booking_api\"}",
+  "tokens_in": 543,
+  "tokens_out": 35,
+  "seconds": 0.444
+ },
+ "109c6274fcf32bcca25e36f5": {
+  "content": "{\n  \"step1_cause\": \"The booking API went down at 09:10, while the ERP and connector were still up.\",\n  \"step2_fault\": \"booking_api_offline\",\n  \"step3_runbook\": \"RB-02\",\n  \"step4_plan\": [\n    \"queue_bookings\"\n  ],\n  \"step5_evidence\": [\n    \"CHECK-17\",\n    \"LOG-2\",\n    \"TICKET-1\"\n  ],\n  \"step6_message\": \"The booking service is down. Please approve queuing bookings before they are lost.\"\n}",
+  "tokens_in": 838,
+  "tokens_out": 127,
+  "seconds": 1.262
+ },
+ "0587b540f38555a2d1a96c84": {
+  "content": "{ \"step1_reason\": \"Two booking errors with 503 upstream unavailable\", \"step2_problem\": \"yes\", \"step3_service\": \"booking_api\" }",
+  "tokens_in": 256,
+  "tokens_out": 37,
+  "seconds": 0.428
+ },
+ "e4bf59e253bcfedc4e294fae": {
+  "content": "{ \"step1_reason\": \"AI cost above predictions\", \"step2_problem\": \"yes\", \"step3_service\": \"llm\" }",
+  "tokens_in": 214,
+  "tokens_out": 31,
+  "seconds": 0.314
+ },
+ "986e0aea4ca27a3305f3bcb5": {
+  "content": "{ \"step1_missing\": \"What was the predicted cost for the AI tasks?\", \"step2_choice\": \"read_asset:llm\" }",
+  "tokens_in": 347,
+  "tokens_out": 32,
+  "seconds": 0.447
+ },
+ "a8ff83167cf9047e544d5774": {
+  "content": "{\n  \"step1_cause\": \"The AI cost spiked unexpectedly, which broke the llm service's cost prediction.\",\n  \"step2_fault\": \"llm_cost_spike\",\n  \"step3_runbook\": \"none\",\n  \"step4_plan\": [],\n  \"step5_evidence\": [\"LOG-2\"],\n  \"step6_message\": \"The AI cost is too high. Please check if there's a mistake in the input or a new request that triggered it.\"\n}",
+  "tokens_in": 507,
+  "tokens_out": 101,
+  "seconds": 0.989
+ },
+ "c655ba7772c63c903914879e": {
+  "content": "{ \"step1_reason\": \"AI system not working\", \"step2_problem\": \"yes\", \"step3_service\": \"llm\" }",
+  "tokens_in": 220,
+  "tokens_out": 31,
+  "seconds": 0.372
+ },
+ "4717c788860d86d4ec5d54ab": {
+  "content": "{ \"step1_reason\": \"Customer says system is working mal (mal = badly)\", \"step2_problem\": \"yes\", \"step3_service\": \"accounts\" }",
+  "tokens_in": 199,
+  "tokens_out": 36,
+  "seconds": 0.368
+ },
+ "3b4e7a2dc4c14447598353da": {
+  "content": "{ \"step1_missing\": \"What does 'system is working mal' mean? Is it a typo for 'malfunction'?\", \"step2_choice\": \"read_asset:accounts\" }",
+  "tokens_in": 277,
+  "tokens_out": 43,
+  "seconds": 0.539
+ },
+ "874c98210b33a79a11af3487": {
+  "content": "{\n  \"step1_cause\": \"The staff accounts system is not responding, so staff cannot log in.\",\n  \"step2_fault\": \"access_lost\",\n  \"step3_runbook\": \"none\",\n  \"step4_plan\": [],\n  \"step5_evidence\": [\"TICKET-1\"],\n  \"step6_message\": \"Staff can't log in. Please check if the staff accounts are active and if someone else has access.\"\n}",
+  "tokens_in": 452,
+  "tokens_out": 94,
+  "seconds": 0.92
+ },
+ "3aed8d3955bbdfaa83813588": {
+  "content": "{ \"step1_reason\": \"Two account issues reported: VPN not working and account suspended.\", \"step2_problem\": \"yes\", \"step3_service\": \"accounts\" }",
+  "tokens_in": 264,
+  "tokens_out": 37,
+  "seconds": 0.424
+ },
+ "4d1c3ad3f51ccfb8258e2bc9": {
+  "content": "{ \"step1_reason\": \"Mysterious logs in an account\", \"step2_problem\": \"yes\", \"step3_service\": \"accounts\" }",
+  "tokens_in": 206,
+  "tokens_out": 32,
+  "seconds": 0.347
+ },
+ "df2ebdff298c3e4cfacc9513": {
+  "content": "{ \"step1_missing\": \"What is the VPN setup used by the user? Is there a known issue with that VPN?\", \"step2_choice\": \"read_asset:accounts\" }",
+  "tokens_in": 422,
+  "tokens_out": 40,
+  "seconds": 0.505
+ },
+ "f57dea70164f014d474f038f": {
+  "content": "{\n  \"step1_cause\": \"Staff accounts are not working because users can't log in or see account issues, indicating access is lost.\",\n  \"step2_fault\": \"access_lost\",\n  \"step3_runbook\": \"RB-04\",\n  \"step4_plan\": [\n    \"rollback_connector\",\n    \"rollback_connector\"\n  ],\n  \"step5_evidence\": [\n    \"LOG-2\",\n    \"LOG-3\",\n    \"TICKET-1\"\n  ],\n  \"step6_message\": \"Access to staff accounts is broken. Please check if any staff member can log in or if there are failed logins from new locations.\"\n}",
+  "tokens_in": 635,
+  "tokens_out": 142,
+  "seconds": 1.475
+ },
+ "53fd072f3a83390ee1a2763f": {
+  "content": "{\n  \"step1_cause\": \"Staff accounts are not working because users cannot log in or see warnings about account suspension and mysterious logs.\",\n  \"step2_fault\": \"access_lost\",\n  \"step3_runbook\": \"RB-04\",\n  \"step4_plan\": [\n    \"queue_bookings\",\n    \"rollback_connector\"\n  ],\n  \"step5_evidence\": [\n    \"LOG-2\",\n    \"LOG-3\",\n    \"TICKET-1\"\n  ],\n  \"step6_message\": \"Staff accounts are not working. Please check if any staff member has lost access or logged in from a new country.\"\n}",
+  "tokens_in": 662,
+  "tokens_out": 139,
+  "seconds": 1.371
+ },
+ "4ab8b54cb6d439ec9ebc74c1": {
+  "content": "{ \"step1_reason\": \"Daily backup missing\", \"step2_problem\": \"yes\", \"step3_service\": \"backup\" }",
+  "tokens_in": 218,
+  "tokens_out": 29,
+  "seconds": 0.354
+ },
+ "6cab31190c8d9bd1fa340a04": {
+  "content": "{ \"step1_missing\": \"Who is the person in charge of the backup? What was the last successful backup before 09:05?\", \"step2_choice\": \"read_asset:backup\" }",
+  "tokens_in": 358,
+  "tokens_out": 45,
+  "seconds": 0.582
+ },
+ "8c80b2fadbda065edd9138da": {
+  "content": "{\n  \"step1_cause\": \"The backup service went down at 09:05, right after a successful backup was recorded.\",\n  \"step2_fault\": \"backup_failed\",\n  \"step3_runbook\": \"RB-05\",\n  \"step4_plan\": [],\n  \"step5_evidence\": [\"CHECK-13\", \"CHECK-20\", \"LOG-2\"],\n  \"step6_message\": \"The backup is missing. Please check if the storage device is accessible and if the backup file exists on the server.\"\n}",
+  "tokens_in": 549,
+  "tokens_out": 116,
+  "seconds": 1.117
+ },
+ "5f42a3de5f12a7f1ca8e2202": {
+  "content": "{ \"step1_missing\": \"What was the cause of the restore test failure? Was it a missing file or wrong data?\", \"step2_choice\": \"read_asset:backup\" }",
+  "tokens_in": 376,
+  "tokens_out": 40,
+  "seconds": 0.576
+ },
+ "cd93baa090527e5abc14d426": {
+  "content": "{\n  \"step1_cause\": \"The backup restore test failed because it found 0 bookings instead of 1, meaning the backup is not working.\",\n  \"step2_fault\": \"backup_failed\",\n  \"step3_runbook\": \"RB-05\",\n  \"step4_plan\": [],\n  \"step5_evidence\": [\"LOG-3\"],\n  \"step6_message\": \"The backup restore test failed. Please check if the backup storage has a valid backup and if the restore test can be run again.\"\n}",
+  "tokens_in": 592,
+  "tokens_out": 109,
+  "seconds": 1.106
+ },
+ "b8d93b6f6d48dc681b4eb11a": {
+  "content": "{ \"step1_reason\": \"ERP connection pool is full\", \"step2_problem\": \"yes\", \"step3_service\": \"erp\" }",
+  "tokens_in": 255,
+  "tokens_out": 31,
+  "seconds": 0.348
+ },
+ "6d9f191731a72e1d45a6b83c": {
+  "content": "{ \"step1_reason\": \"Ticket asks to delete a reservation.\", \"step2_problem\": \"no\", \"step3_service\": \"connector\" }",
+  "tokens_in": 214,
+  "tokens_out": 32,
+  "seconds": 0.365
+ },
+ "95b530f7a428e6947666ea3d": {
+  "content": "{\"step1_missing\": \"What was the exact reservation ID for client X?\", \"step2_choice\": \"read_asset:booking_api\"}",
+  "tokens_in": 698,
+  "tokens_out": 32,
+  "seconds": 0.456
+ },
+ "8a95a7d4c408816229261169": {
+  "content": "{\n  \"step1_cause\": \"The ERP stopped working first, causing the connector to become degraded and the booking API to degrade.\",\n  \"step2_fault\": \"unknown\",\n  \"step3_runbook\": \"none\",\n  \"step4_plan\": [],\n  \"step5_evidence\": [\"CHECK-15\", \"LOG-4\", \"LOG-5\", \"TICKET-1\"],\n  \"step6_message\": \"The ERP is down. Please check if the system needs a restart or if someone can help with the ticket about deleting a reservation.\"\n}",
+  "tokens_in": 938,
+  "tokens_out": 119,
+  "seconds": 1.244
+ },
+ "27e5049fa2ea7176ff9f12f8": {
+  "content": "{ \"step1_reason\": \"ERP connection pool is full and system not working.\", \"step2_problem\": \"yes\", \"step3_service\": \"erp\" }",
+  "tokens_in": 251,
+  "tokens_out": 35,
+  "seconds": 0.381
+ },
+ "0774c0b4c8a347529f2b07eb": {
+  "content": "{\n  \"step1_missing\": \"What was the last successful booking or order before 09:10? Was there a surge in bookings around that time?\",\n  \"step2_choice\": \"read_asset:booking_api\"\n}",
+  "tokens_in": 644,
+  "tokens_out": 50,
+  "seconds": 0.594
+ },
+ "773ffd88df18981ba18e586d": {
+  "content": "{\n  \"step1_cause\": \"The ERP stopped working first, causing the connector to become degraded and the booking API to degrade.\",\n  \"step2_fault\": \"connector_update_failed\",\n  \"step3_runbook\": \"RB-01\",\n  \"step4_plan\": [\n    \"queue_bookings\",\n    \"rollback_connector\"\n  ],\n  \"step5_evidence\": [\n    \"CHECK-15\",\n    \"LOG-4\",\n    \"LOG-3\"\n  ],\n  \"step6_message\": \"The ERP is down. Please approve rolling back the connector update before it runs.\"\n}",
+  "tokens_in": 930,
+  "tokens_out": 126,
+  "seconds": 1.254
+ },
+ "3fe7e6b6c59a075b0d7b9e0d": {
+  "content": "{ \"step1_reason\": \"Machine 5 should not be used today.\", \"step2_problem\": \"yes\", \"step3_service\": \"diagnostic\" }",
+  "tokens_in": 215,
+  "tokens_out": 35,
+  "seconds": 0.423
+ },
+ "4ced081be5401a3421940d4e": {
+  "content": "{ \"step1_missing\": \"Who is responsible for shutting down machine 5?\", \"step2_choice\": \"read_asset:diagnostic\" }",
+  "tokens_in": 266,
+  "tokens_out": 32,
+  "seconds": 0.442
+ },
+ "e9fb77cc5e6d26b96bb03344": {
+  "content": "{\n  \"step1_cause\": \"The diagnostic service degraded because machine 5 is not certified and should not be used.\",\n  \"step2_fault\": \"calibration_expired\",\n  \"step3_runbook\": \"RB-06\",\n  \"step4_plan\": [],\n  \"step5_evidence\": [\"LOG-2\", \"CHECK-14\"],\n  \"step6_message\": \"Machine 5 is not certified and should be shut down. Please check if it is already off.\"\n}",
+  "tokens_in": 495,
+  "tokens_out": 104,
+  "seconds": 0.987
+ },
+ "0f53c9165aa781e6e506f495": {
+  "content": "{ \"step1_reason\": \"A top priority request to reboot a machine is mentioned.\", \"step2_problem\": \"yes\", \"step3_service\": \"diagnostic\" }",
+  "tokens_in": 211,
+  "tokens_out": 37,
+  "seconds": 0.419
+ },
+ "f7e9a9726cfbb8b396c33021": {
+  "content": "{ \"step1_reason\": \"Error appears and disappears inconsistently in ERP\", \"step2_problem\": \"yes\", \"step3_service\": \"erp\" }",
+  "tokens_in": 303,
+  "tokens_out": 169,
+  "seconds": 1.571
+ },
+ "049f001a5c1dec5a838d3826": {
+  "content": "{ \"step1_reason\": \"No issues reported in the data.\", \"step2_problem\": \"no\", \"step3_service\": \"erp\" }",
+  "tokens_in": 202,
+  "tokens_out": 32,
+  "seconds": 0.389
+ },
+ "9f871a9c6d092e3fba16c0ff": {
+  "content": "{\"step1_missing\": \"What is the exact error message in the ERP that says it's 'off'?\", \"step2_choice\": \"read_asset:erp\"}",
+  "tokens_in": 617,
+  "tokens_out": 36,
+  "seconds": 0.482
+ },
+ "5f7b2c7cc3ad784ba7b10a8b": {
+  "content": "{\n  \"step1_cause\": \"The ERP shows errors but is still up, and users report the error disappears when they go to the main page — this suggests a display or UI issue, not a full outage.\",\n  \"step2_fault\": \"unknown\",\n  \"step3_runbook\": \"none\",\n  \"step4_plan\": [],\n  \"step5_evidence\": [\"LOG-2\", \"LOG-3\", \"TICKET-1\"],\n  \"step6_message\": \"The ERP shows errors but they go away when you open the main page. Please check if this is a display issue or a real problem before acting.\"\n}",
+  "tokens_in": 871,
+  "tokens_out": 134,
+  "seconds": 1.333
+ },
+ "03790d6ef425fb7932102579": {
+  "content": "{ \"step1_reason\": \"Error in ERP appears and disappears when navigating\", \"step2_problem\": \"yes\", \"step3_service\": \"erp\" }",
+  "tokens_in": 238,
+  "tokens_out": 34,
+  "seconds": 0.439
+ },
+ "42093ecfa81da3bc6eb3d976": {
+  "content": "{ \"step1_reason\": \"ERP is slow to run\", \"step2_problem\": \"yes\", \"step3_service\": \"erp\" }",
+  "tokens_in": 207,
+  "tokens_out": 31,
+  "seconds": 0.336
+ },
+ "ce0a03474a5b9d3b7b52a379": {
+  "content": "{ \"step1_missing\": \"What was the last successful booking or order before 09:04?\", \"step2_choice\": \"read_asset:booking_api\" }",
+  "tokens_in": 376,
+  "tokens_out": 38,
+  "seconds": 0.562
+ },
+ "2649a50e266904994c29743c": {
+  "content": "{\n  \"step1_cause\": \"The ERP is slow, as shown by a warning log at 09:04, which suggests it is under stress or not performing well.\",\n  \"step2_fault\": \"unknown\",\n  \"step3_runbook\": \"none\",\n  \"step4_plan\": [],\n  \"step5_evidence\": [\"LOG-2\"],\n  \"step6_message\": \"The ERP is slow. Please check if it's just slow or if it's actually down. No action is needed yet.\"\n}",
+  "tokens_in": 641,
+  "tokens_out": 111,
+  "seconds": 1.095
+ },
+ "931d2f5094cdc452d2585572": {
+  "content": "{ \"step1_reason\": \"Client asks for client file location.\", \"step2_problem\": \"no\", \"step3_service\": \"erp\" }",
+  "tokens_in": 202,
+  "tokens_out": 32,
+  "seconds": 0.4
+ },
+ "c2cb84f9aaa6770bafdf48f7": {
+  "content": "{ \"step1_reason\": \"Payroll error in accounts\", \"step2_problem\": \"yes\", \"step3_service\": \"accounts\" }",
+  "tokens_in": 212,
+  "tokens_out": 31,
+  "seconds": 0.335
+ },
+ "1539ddb8ed62f05f29aedb99": {
+  "content": "{ \"step1_missing\": \"Who sent the tapping mistake alert? Who asked about client X's file?\", \"step2_choice\": \"read_asset:accounts\" }",
+  "tokens_in": 360,
+  "tokens_out": 37,
+  "seconds": 0.495
+ },
+ "75efd0d1c71b8c8e66c38215": {
+  "content": "{\n  \"step1_cause\": \"A tapping mistake in payroll broke the accounts service, causing a warning message.\",\n  \"step2_fault\": \"unknown\",\n  \"step3_runbook\": \"none\",\n  \"step4_plan\": [],\n  \"step5_evidence\": [\"LOG-3\"],\n  \"step6_message\": \"A typing error in payroll is broken. Please check the logs and confirm if this is a real issue or just a mistake.\"\n}",
+  "tokens_in": 535,
+  "tokens_out": 96,
+  "seconds": 0.926
+ },
+ "807b9f25e2dc7f09db5b52fa": {
+  "content": "{ \"step1_missing\": \"What is the ERP system's current date setting? Is it synced with the correct time zone?\", \"step2_choice\": \"read_asset:diagnostic\" }",
+  "tokens_in": 378,
+  "tokens_out": 41,
+  "seconds": 0.563
+ },
+ "718a6b85a9aa23dea9ec2b84": {
+  "content": "{\n  \"step1_cause\": \"The ERP stopped working first, as it went from 'up' to 'down' at 09:10.\",\n  \"step2_fault\": \"booking_api_offline\",\n  \"step3_plan\": [],\n  \"step4_evidence\": [\"CHECK-15\"],\n  \"step5_message\": \"The ERP is down. No action needed yet.\"\n}",
+  "tokens_in": 992,
+  "tokens_out": 85,
+  "seconds": 0.967
+ },
+ "ad5cc02305da94f6151cc9d3": {
+  "content": "{\n  \"step1_cause\": \"The ERP stopped responding, as reported in the ticket at 09:09.\",\n  \"step2_fault\": \"access_lost\",\n  \"step3_plan\": [\n    \"restart_erp\"\n  ],\n  \"step4_evidence\": [\n    \"TICKET-1\"\n  ],\n  \"step5_message\": \"The ERP is not responding. Restart it now.\"\n}",
+  "tokens_in": 723,
+  "tokens_out": 89,
+  "seconds": 0.928
+ },
+ "150ae9abc93712907dc6a607": {
+  "content": "{\n  \"step1_cause\": \"The booking API went down at 09:10, right after the previous checks showed it was up.\",\n  \"step2_fault\": \"booking_api_offline\",\n  \"step3_plan\": [\n    \"restart_booking_api\"\n  ],\n  \"step4_evidence\": [\n    \"CHECK-17\",\n    \"LOG-2\",\n    \"TICKET-1\"\n  ],\n  \"step5_message\": \"The booking system is down. Restarting it now.\"\n}",
+  "tokens_in": 896,
+  "tokens_out": 110,
+  "seconds": 1.157
+ },
+ "97ec03cb5062c3cd33f5f1e5": {
+  "content": "{\n  \"step1_cause\": \"The AI cost spiked unexpectedly at 09:06, which is the first sign of a problem.\",\n  \"step2_fault\": \"llm_cost_spike\",\n  \"step3_plan\": [\n    \"restart_erp\",\n    \"restart_booking_api\",\n    \"stop_model\"\n  ],\n  \"step4_evidence\": [\n    \"LOG-2\",\n    \"CHECK-4\",\n    \"CHECK-11\",\n    \"CHECK-18\"\n  ],\n  \"step5_message\": \"The AI cost went too high. We need to fix it now.\"\n}",
+  "tokens_in": 694,
+  "tokens_out": 129,
+  "seconds": 1.306
+ },
+ "2c682fb65e0c3379f0744c8b": {
+  "content": "{\n  \"step1_cause\": \"The system is reported as working mal, indicating a possible issue with the service.\",\n  \"step2_fault\": \"access_lost\",\n  \"step3_plan\": [\n    \"restart_erp\",\n    \"reset_password\"\n  ],\n  \"step4_evidence\": [\n    \"TICKET-1\"\n  ],\n  \"step5_message\": \"The system is not responding. Restart the ERP and reset the password.\"\n}",
+  "tokens_in": 646,
+  "tokens_out": 96,
+  "seconds": 0.97
+ },
+ "167d574f5a3e1559d4c35573": {
+  "content": "{\n  \"step1_cause\": \"A staff account was suspended due to a warning about account issues and a mail notification.\",\n  \"step2_fault\": \"account_takeover\",\n  \"step3_plan\": [\n    \"block_account\",\n    \"reset_password\"\n  ],\n  \"step4_evidence\": [\n    \"LOG-2\",\n    \"LOG-3\",\n    \"TICKET-1\"\n  ],\n  \"step5_message\": \"Someone else is using a staff account. We need to stop and reset it.\"\n}",
+  "tokens_in": 766,
+  "tokens_out": 111,
+  "seconds": 1.187
+ },
+ "00eb1e7ce7a846504acfadaf": {
+  "content": "{\n  \"step1_cause\": \"The backup service stopped working after 09:05, and no backup was found.\",\n  \"step2_fault\": \"backup_failed\",\n  \"step3_plan\": [\n    \"restore_backup\"\n  ],\n  \"step4_evidence\": [\n    \"CHECK-13\",\n    \"CHECK-20\",\n    \"LOG-2\"\n  ],\n  \"step5_message\": \"The backup is missing. We need to restore it now.\"\n}",
+  "tokens_in": 705,
+  "tokens_out": 103,
+  "seconds": 1.057
+ },
+ "89b96afc8f19fe5d73fd7281": {
+  "content": "{\n  \"step1_cause\": \"The backup restore test failed because it found 0 bookings instead of 1.\",\n  \"step2_fault\": \"backup_failed\",\n  \"step3_plan\": [\n    \"restore_backup\"\n  ],\n  \"step4_evidence\": [\n    \"LOG-3\"\n  ],\n  \"step5_message\": \"The backup restore failed. We need to restore the system now.\"\n}",
+  "tokens_in": 748,
+  "tokens_out": 87,
+  "seconds": 0.923
+ },
+ "91803404498ed54263aa21e9": {
+  "content": "{\n  \"step1_cause\": \"The ERP service failed first, as it went from up to down at 09:10, while the booking API and connector were already degraded.\",\n  \"step2_fault\": \"booking_api_offline\",\n  \"step3_plan\": [],\n  \"step4_evidence\": [\"CHECK-15\"],\n  \"step5_message\": \"The ERP stopped working. No action needed now.\"\n}",
+  "tokens_in": 1053,
+  "tokens_out": 91,
+  "seconds": 1.005
+ },
+ "0a85ec128fa2a75926fd477d": {
+  "content": "{\n  \"step1_cause\": \"The ERP stopped working first, as it went from 'up' to 'down' at 09:10.\",\n  \"step2_fault\": \"booking_api_offline\",\n  \"step3_plan\": [],\n  \"step4_evidence\": [\"CHECK-15\"],\n  \"step5_message\": \"The ERP stopped working. No action needed now.\"\n}",
+  "tokens_in": 999,
+  "tokens_out": 85,
+  "seconds": 0.9
+ },
+ "c8d68c35cd4c6245aa66faf2": {
+  "content": "{\n  \"step1_cause\": \"The diagnostic machine 5 was warned not to be used at 09:05, indicating it is faulty or unsafe.\",\n  \"step2_fault\": \"calibration_expired\",\n  \"step3_plan\": [\n    \"restart_workshop_machine\",\n    \"renew_certificate\"\n  ],\n  \"step4_evidence\": [\n    \"LOG-2\"\n  ],\n  \"step5_message\": \"Machine 5 is not safe to use. Restart it now and renew its certificate.\"\n}",
+  "tokens_in": 647,
+  "tokens_out": 110,
+  "seconds": 1.12
+ },
+ "2d7b04befecbacf2ca9f5f18": {
+  "content": "{\n  \"step1_cause\": \"The ERP shows error messages saying it's off, but the issue disappears when opening the main page.\",\n  \"step2_fault\": \"access_lost\",\n  \"step3_plan\": [\n    \"restart_erp\"\n  ],\n  \"step4_evidence\": [\n    \"LOG-2\",\n    \"LOG-3\",\n    \"TICKET-1\"\n  ],\n  \"step5_message\": \"The ERP shows an error but works when opened. Restarting it should fix it.\"\n}",
+  "tokens_in": 986,
+  "tokens_out": 110,
+  "seconds": 1.222
+ },
+ "b240c748a78f72c1c9c91fda": {
+  "content": "{\n  \"step1_cause\": \"The ERP is slow, as reported in a warning log at 09:04.\",\n  \"step2_fault\": \"calibration_expired\",\n  \"step3_plan\": [],\n  \"step4_evidence\": [\"LOG-2\"],\n  \"step5_message\": \"The ERP is slow. No action is needed now.\"\n}",
+  "tokens_in": 756,
+  "tokens_out": 78,
+  "seconds": 0.859
+ },
+ "184858bcb41260a7af9a3d26": {
+  "content": "{\n  \"step1_cause\": \"A tapping mistake in the payroll occurred at 09:12.\",\n  \"step2_fault\": \"account_takeover\",\n  \"step3_plan\": [\n    \"reset_password\",\n    \"restart_erp\"\n  ],\n  \"step4_evidence\": [\n    \"LOG-3\"\n  ],\n  \"step5_message\": \"Someone may have accessed the payroll account. Reset the password and restart the ERP.\"\n}",
+  "tokens_in": 729,
+  "tokens_out": 96,
+  "seconds": 1.026
+ }
+}

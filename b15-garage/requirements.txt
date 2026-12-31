@@ -1,0 +1,8 @@
+numpy
+pandas
+scikit-learn
+jsonpickle
+cachetools
+openpyxl
+streamlit>=1.50
+# then: pip install --no-deps drain3==0.9.11
