@@ -1,6 +1,6 @@
 # B15: IT agent for a small garage
 
-Hugo Chevalier and Jean Potier. Machine Learning and Deep Learning, MSc AI for Business, INSA Rouen Normandie and NEOMA, December 2026.
+Hugo Chevalier and Jean Potier. Machine Learning and Deep Learning, December 2026.
 
 A simulated garage that can break and be repaired, a process without AI, and an AI agent that proposes a repair
 and waits for a person.
@@ -9,7 +9,7 @@ and waits for a person.
 
 **Windows 10 or 11.** Nothing to look for on the internet.
 
-1. On GitHub, click **Code**, then **Download ZIP**. Extract the zip and open the folder that holds this file.
+1. On GitHub, click **Code**, then **Download ZIP**. Extract the zip and open the folder `b15-garage` inside it.
 2. Click in the address bar at the top of the window, type `powershell` and press Enter.
 3. Copy this line, right-click in the blue or black window to paste it, and press Enter:
 
