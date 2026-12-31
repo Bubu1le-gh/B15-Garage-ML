@@ -145,5 +145,3 @@ outside IT technician. The workshop lead decides for workshop machines.
 - The runbook search uses a short list of synonyms written with the generator's sentences in view.
 - The audit log shows a changed line. It does not show that the last lines were cut off.
 - The price per hour of the model is an assumption. Tokens and seconds are measured.
-
-First version written with AI help (Claude).
